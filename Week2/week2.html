@@ -1,98 +1,178 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<style>
-.container {
-  display: grid;
-  grid-template-areas:
-    "header header"
-    "header1 header1"
-    "menu content"
-    "footer footer";
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  background-color: dodgerblue;
-  padding: 5px;
-}
-.container div {
-  background-color: white;
-  padding: 10px;
-}
-.container div.header {
-  grid-area: header;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 80px;
-}
-.container div.header img {
-  position: absolute;
-  left: 10px;
-}
-.container div.header1 {
-  grid-area: header1;
-  text-align: center;
-}
-.container div.menu {
-  grid-area: menu;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  text-align: center;
-}
-.container div.menu div {
-  display: flex;
-  gap: 2px;
-  padding: 0;
-}
-.container div.content {
-  grid-area: content;
-  padding: 10px;
-}
-.container div.footer {
-  grid-area: footer;
-  text-align: center;  
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCNL Campus Notice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "navigation navigation"
+        "about contact"
+        "footer footer";
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4px;
+      background-color: dodgerblue;
+    }
+
+    .container > * {
+      min-width: 0;
+      padding: 18px;
+      background-color: white;
+    }
+
+    .header {
+      position: relative;
+      display: flex;
+      grid-area: header;
+      min-height: 110px;
+      align-items: center;
+      justify-content: center;
+      padding-left: 100px;
+      color: #222;
+      background-color: white;
+      text-align: center;
+    }
+
+    .header img {
+      position: absolute;
+      left: 14px;
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+    }
+
+    .header h1 {
+      margin: 0;
+      color: #222;
+    }
+
+    .header p {
+      margin: 6px 0 0;
+    }
+
+    .navigation {
+      grid-area: navigation;
+      text-align: center;
+    }
+
+    .navigation a {
+      margin: 0 10px;
+      color: #222;
+      font-weight: bold;
+    }
+
+    .about {
+      grid-area: about;
+    }
+
+    .contact {
+      grid-area: contact;
+    }
+
+    .contact input[type="text"],
+    .contact textarea {
+      width: 100%;
+      padding: 9px;
+      font: inherit;
+    }
+
+    .contact input[type="submit"] {
+      padding: 10px 16px;
+      border: 1px solid #999;
+      color: #222;
+      background-color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .footer {
+      grid-area: footer;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 10px;
+      }
+
+      .container {
+        grid-template-areas:
+          "header"
+          "navigation"
+          "about"
+          "contact"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        justify-content: flex-start;
+        padding-left: 100px;
+        text-align: left;
+      }
+
+      .navigation a {
+        display: inline-block;
+        margin: 5px 8px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <img src="dmmmsu_logo.png" width="100" height="100">
-    <h2>Don Mariano Marcos Memorial State University</h2>
-  </div>
-  <div class="header1">
-    <h3>
-      <a href="week2.html">Home</a> | 
-      <a href="week2.html">About Us</a> | 
-      <a href="week2.html">Contact</a>
-    </h3>
-  </div>
-  <div class="menu">
-    <h3>Campus Notice</h3>
-    <div>
-      <img src="og_domain.png" width="160" height="200">
-      <img src="yuta_domain.png" width="160" height="200">
-      <img src="ancient_domain.png" width="160" height="200">
-    </div>
-  </div>
-  <div class="content">
-    <h3>Message</h3>
-    <form action="/action_page.php">
-      <label for="title">Title:</label><br>
-      <input type="text" id="title" name="title" style="width: 100%; box-sizing: border-box;"><br><br>
-      
-      <label for="message">Message:</label><br>
-      <textarea id="message" name="message" rows="4" style="width: 100%; box-sizing: border-box;"></textarea><br><br>
-      
-      <input type="submit" value="Post Notice">
-    </form>
-  </div>
-  <div class="footer"><h3>College of Computer Science</h3></div>
-</div>
+  <div class="container">
+    <header class="header" id="home">
+      <img src="../Week4/pcnl_logo.png" alt="PCNL logo">
+      <div>
+        <h1>PCNL</h1>
+        <p>Philippine College of Northeastern Luzon</p>
+      </div>
+    </header>
 
+    <nav class="navigation" aria-label="Page sections">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="about" id="about">
+      <h2>About PCNL</h2>
+      <p>The Philippine College of Northeastern Luzon provides quality, accessible, and relevant higher education to the people of La Union and surrounding communities.</p>
+      <p>For over four decades, PCNL has helped prepare graduates for service in healthcare, engineering, education, business, and other fields.</p>
+      <p><strong>Location:</strong> Verceles Street, Brgy. San Antonio, Agoo, La Union</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Send a Message</h2>
+      <form action="#contact">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title"><br><br>
+
+        <label for="message">Message:</label><br>
+        <textarea id="message" name="message" rows="4"></textarea><br><br>
+
+        <input type="submit" value="Post Notice">
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Philippine College of Northeastern Luzon (PCNL)</p>
+    </footer>
+  </div>
 </body>
 </html>

@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PCNL Campus Notice</title>
+  <title>PCNL Campus Notice — Home</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Anchor: week3.html#home skips the login (used by the HOME links on other pages) -->
+  <span id="home"></span>
+
+  <!-- ── State Toggles (siblings of .app-layout — required for CSS selection) ── -->
   <input type="checkbox" id="login-complete" class="state-toggle">
   <input type="checkbox" id="signup-toggle" class="state-toggle">
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-checkbox">
 
+
+  <!-- ════════════════ AUTH GATE ════════════════ -->
   <div class="auth-gate">
-    <img src="pcnl_background.jpg" alt="PCNL Logo" class="auth-bg-img">
-
+    <img src="pcnl_background.jpg" alt="" class="auth-bg-img">
     <div class="auth-stage">
 
       <div id="login_form" class="auth-card">
@@ -40,7 +46,7 @@
         <label for="login-complete" class="btn-submit">Login Now &rarr;</label>
 
         <p class="auth-footer-text">
-          Don't have an account? 
+          Don’t have an account?
           <label for="signup-toggle" class="auth-link link-toggle">Sign Up</label>
         </p>
       </div>
@@ -65,7 +71,7 @@
 
           <div class="input-group">
             <label for="reg-pass">Create Password</label>
-            <input type="password" id="reg-pass" placeholder="Create a password">
+            <input type="password" id="reg-pass" placeholder="At least 6 characters">
           </div>
 
           <label for="signup-toggle" class="btn-submit">Confirm</label>
@@ -75,9 +81,11 @@
     </div>
   </div>
 
-  <div class="app-layout">
-    <input type="checkbox" id="sidebar-toggle" class="sidebar-checkbox">
 
+  <!-- ════════════════ APP LAYOUT ════════════════ -->
+  <div class="app-layout">
+
+    <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="sidebar-brand">
         <img src="pcnl_logo.png" alt="PCNL Logo">
@@ -88,76 +96,104 @@
       </div>
 
       <nav class="sidebar-nav">
-        <a href="#" class="active">HOME</a>
-        <a href="#">NOTICES</a>
-        <a href="#">ACADEMICS</a>
-        <a href="#">EVENTS</a>
-        <a href="#">ABOUT</a>
-        <a href="#">CONTACT</a>
+        <a href="week3.html#home" class="active">HOME</a>
+        <a href="notice.html">NOTICES</a>
+        <a href="academics.html">ACADEMICS</a>
+        <a href="events.html">EVENTS</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
       </nav>
     </aside>
 
+    <!-- Main Wrapper -->
     <div class="main-wrapper">
 
       <header class="topbar">
         <div class="topbar-left">
           <label for="sidebar-toggle" class="hamburger-btn" aria-label="Toggle Navigation">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
           </label>
           <span class="current-page">HOME</span>
         </div>
 
         <div class="topbar-right">
-          <label for="login-complete" class="user-icon-btn" aria-label="Log Out" title="Log Out">
+          <a href="week3.html" class="user-icon-btn" aria-label="Log Out" title="Log Out">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
-          </label>
+          </a>
         </div>
       </header>
 
       <div class="campus-strip">
         <div class="college-details">
           <h2>Philippine College of Northeastern Luzon</h2>
-          <p class="college-location">
-            Verceles Street, Brgy. San Antonio, Agoo, La Union
-          </p>
+          <p class="college-location">Verceles Street, Brgy. San Antonio, Agoo, La Union</p>
         </div>
-        
         <div class="pst-clock">
           <div class="pst-label">Philippine Standard Time:</div>
-          <div id="live-pst">Sunday, November 19, 2026, 12:35:00 PM</div>
+          <div id="live-pst">Thursday, November 26, 2026, 12:35:00 PM</div>
         </div>
       </div>
 
-      <section class="hero">
+      <!-- ── HOME CONTENT ────────────── -->
+      <div class="hero">
         <div class="hero-content">
           <h1>Stay informed with the latest from PCNL.</h1>
           <p>Your central place for campus announcements.</p>
-
           <div class="hero-search">
             <input type="text" placeholder="Search announcements...">
             <button type="button">Search</button>
           </div>
         </div>
-      </section>
+      </div>
 
       <main class="main-content">
-        <div class="card">
-          <h3>Latest Campus Announcements</h3>
-          <p>Notice how the left sidebar stays fixed while you scroll through campus updates.</p>
+        <div class="section-head">
+          <h2>Latest Campus Announcements</h2>
+          <a href="notice.html" class="view-all-link">View all announcements &rarr;</a>
         </div>
+
+        <div class="notices-grid">
+
+          <article class="notice-card urgent" data-cat="urgent">
+            <div class="notice-badge urgent">URGENT</div>
+            <h3>Strictly Prohibited: Unauthorized Activation of Fire Alarm</h3>
+            <p>All students, faculty, staff, and other persons within the premises are strictly prohibited from intentionally pulling, activating, tampering with, or misusing the fire alarm as a joke, prank, or for any unauthorized reason.</p>
+            <p>The fire alarm is a life-saving device for genuine emergencies only. Anyone found misusing it may face disciplinary action under PCNL policies and regulations.</p>
+            <div class="notice-meta">
+              <span class="notice-source">Student Affairs Office</span>
+              <a href="notice.html" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card administrative" data-cat="administrative">
+            <div class="notice-badge administrative">ADMINISTRATIVE</div>
+            <div class="notice-date">Schedule: September 1&ndash;4, 2026</div>
+            <h3>All Students Must Fill Out the Insurance Form</h3>
+            <p>All PCNL students are required to fill out the insurance form. Look for Ms. Cristabelle Ardenio at the Office of the Vice President. Please take note of your scheduled day:</p>
+            <ul class="notice-list">
+              <li><strong>Sept. 1 (Tue):</strong> BSCE, EDUC</li>
+              <li><strong>Sept. 2 (Wed):</strong> BSA, BSBA</li>
+              <li><strong>Sept. 3 (Thu):</strong> IT</li>
+              <li><strong>Sept. 4 (Fri):</strong> CRIM</li>
+            </ul>
+            <div class="notice-meta">
+              <span class="notice-source">Supreme Student Council</span>
+              <a href="notice.html" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+        </div><!-- /notices-grid -->
       </main>
 
       <footer class="footer">
         <p>&copy; 2026 Philippine College of Northeastern Luzon. All rights reserved.</p>
       </footer>
 
-    </div>
-  </div>
+    </div><!-- /main-wrapper -->
+  </div><!-- /app-layout -->
 
 </body>
 </html>

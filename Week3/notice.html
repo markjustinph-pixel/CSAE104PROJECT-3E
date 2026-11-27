@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCNL Campus Notice — Notices</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar toggle (sibling of .app-layout for CSS hamburger to work) -->
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-checkbox">
+  <!-- Filter toggles -->
+  <input type="radio"   name="filter-nav" id="filt-all"     class="filter-toggle" checked>
+  <input type="radio"   name="filter-nav" id="filt-academic" class="filter-toggle">
+  <input type="radio"   name="filter-nav" id="filt-admin"    class="filter-toggle">
+  <input type="radio"   name="filter-nav" id="filt-events"   class="filter-toggle">
+  <input type="radio"   name="filter-nav" id="filt-urgent"   class="filter-toggle">
+
+  <!-- ════════════════ APP LAYOUT ════════════════ -->
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="pcnl_logo.png" alt="PCNL Logo">
+        <div class="brand-text">
+          <span class="brand-title">PCNL</span>
+          <span class="brand-subtitle">Campus Notice</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="week3.html#home">HOME</a>
+        <a href="notice.html" class="active">NOTICES</a>
+        <a href="academics.html">ACADEMICS</a>
+        <a href="events.html">EVENTS</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="hamburger-btn" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+          </label>
+          <span class="current-page">NOTICES</span>
+        </div>
+
+        <div class="topbar-right">
+          <a href="week3.html" class="user-icon-btn" aria-label="Back to Login" title="Log Out">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="campus-strip">
+        <div class="college-details">
+          <h2>Philippine College of Northeastern Luzon</h2>
+          <p class="college-location">Verceles Street, Brgy. San Antonio, Agoo, La Union</p>
+        </div>
+        <div class="pst-clock">
+          <div class="pst-label">Philippine Standard Time:</div>
+          <div id="live-pst">Thursday, November 26, 2026, 12:35:00 PM</div>
+        </div>
+      </div>
+
+      <!-- NOTICES HERO -->
+      <div class="notices-hero">
+        <div class="notices-hero-inner">
+          <h1>Campus Notices &amp; Announcements</h1>
+          <p>All official updates, memos, and important information in one place.</p>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <label for="filt-all"     class="filter-btn active">All</label>
+        <label for="filt-academic" class="filter-btn">Academic</label>
+        <label for="filt-admin"    class="filter-btn">Administrative</label>
+        <label for="filt-events"   class="filter-btn">Events</label>
+        <label for="filt-urgent"   class="filter-btn">Urgent</label>
+      </div>
+
+      <!-- NOTICES GRID -->
+      <main class="main-content">
+        <div class="notices-grid">
+
+          <article class="notice-card urgent" data-cat="urgent">
+            <div class="notice-badge urgent">URGENT</div>
+            <h3>Strictly Prohibited: Unauthorized Activation of Fire Alarm</h3>
+            <p>All students, faculty, staff, and other persons within the premises are strictly prohibited from intentionally pulling, activating, tampering with, or misusing the fire alarm as a joke, prank, or for any unauthorized reason.</p>
+            <p>The fire alarm is a life-saving device for genuine emergencies only. Anyone found misusing it may face disciplinary action under PCNL policies and regulations.</p>
+            <div class="notice-meta">
+              <span class="notice-source">Student Affairs Office</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card administrative" data-cat="administrative">
+            <div class="notice-badge administrative">ADMINISTRATIVE</div>
+            <div class="notice-date">Schedule: September 1&ndash;4, 2026</div>
+            <h3>All Students Must Fill Out the Insurance Form</h3>
+            <p>All PCNL students are required to fill out the insurance form. Look for Ms. Cristabelle Ardenio at the Office of the Vice President. Please take note of your scheduled day:</p>
+            <ul class="notice-list">
+              <li><strong>Sept. 1 (Tue):</strong> BSCE, EDUC</li>
+              <li><strong>Sept. 2 (Wed):</strong> BSA, BSBA</li>
+              <li><strong>Sept. 3 (Thu):</strong> IT</li>
+              <li><strong>Sept. 4 (Fri):</strong> CRIM</li>
+            </ul>
+            <div class="notice-meta">
+              <span class="notice-source">Supreme Student Council</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card events" data-cat="events">
+            <div class="notice-badge events">EVENTS</div>
+            <h3>Calling All PCNL Cue Masters!</h3>
+            <p>PCNL is searching for talented student-athletes ready to represent the school in the upcoming PRISAA Meet.</p>
+            <p><strong>Who can join?</strong> Officially enrolled PCNL students who are skilled in billiards, dedicated, disciplined, and ready to train.</p>
+            <div class="notice-meta">
+              <span class="notice-source">Student Affairs Office</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card academic" data-cat="academic">
+            <div class="notice-badge academic">ACADEMIC</div>
+            <h3>Academic Calendar: Second Semester A.Y. 2026&ndash;2027</h3>
+            <p>Enrollment is on November 3&ndash;7, 2026, and classes begin on November 9, 2026. Preliminary exams run December 15&ndash;19, with the Christmas break from December 20 to January 3, 2027.</p>
+            <p>The Summer 2027 calendar is also out: enrollment April 5&ndash;10 and classes begin April 12, 2027. See the Academics page for all dates.</p>
+            <div class="notice-meta">
+              <span class="notice-source">Student Affairs Office</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card administrative" data-cat="administrative">
+            <div class="notice-badge administrative">ADMINISTRATIVE</div>
+            <h3>We Are Hiring: CPA Teacher / Accountancy Faculty</h3>
+            <p>Full-time or part-time (available to teach on weekdays). Applicants must be a Certified Public Accountant with a valid PRC license. Recently passed CPALE takers and retired CPAs are accepted. Teaching experience and a post-graduate degree are preferred.</p>
+            <p><strong>Requirements:</strong> cover letter addressed to the HR Department / Dean, updated CV with passport-sized photo, copy of PRC ID and Certificate of Registration, and official Transcript of Records and diplomas.</p>
+            <p><strong>How to apply:</strong> submit personally at the PCNL Human Resources Office, 2nd Floor EVG Building, San Antonio, Agoo, La Union, or email pcnlhrmo@gmail.com / pcnl0406@gmail.com with the subject &ldquo;Application: CPA Teacher &ndash; [Your Last Name]&rdquo;.</p>
+            <div class="notice-meta">
+              <span class="notice-source">Human Resources Office</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card administrative" data-cat="administrative">
+            <div class="notice-badge administrative">ADMINISTRATIVE</div>
+            <h3>Declaration of a Safe and Secured Campus</h3>
+            <p>PCNL is committed to a safe, secure, inclusive, and nurturing learning environment for all students, faculty, staff, parents, and stakeholders.</p>
+            <p>Following CHED policies, the college implements the No ID, No Entry Policy, bag inspection, a vehicle pass system, and a gate pass for students leaving during class hours. The Guidance and Counseling Office is available to support students with personal, academic, emotional, or social concerns.</p>
+            <div class="notice-meta">
+              <span class="notice-source">PCNL</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+          <article class="notice-card events" data-cat="events">
+            <div class="notice-badge events">EVENTS</div>
+            <div class="notice-date">September</div>
+            <h3>Your Life Matters: Suicide Prevention Month</h3>
+            <p>September is Suicide Prevention Month. Keep going, stay strong &mdash; no story should end too soon.</p>
+            <p>If you or someone you know needs someone to talk to, the Guidance and Counseling Office is available to support students.</p>
+            <div class="notice-meta">
+              <span class="notice-source">PCNL</span>
+              <a href="#" class="notice-read-more">Read more &rarr;</a>
+            </div>
+          </article>
+
+        </div><!-- /notices-grid -->
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2026 Philippine College of Northeastern Luzon. All rights reserved.</p>
+      </footer>
+
+    </div><!-- /main-wrapper -->
+  </div><!-- /app-layout -->
+
+</body>
+</html>
