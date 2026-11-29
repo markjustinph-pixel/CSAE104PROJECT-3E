@@ -1,178 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PCNL Campus Notice</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      display: grid;
-      grid-template-areas:
-        "header header"
-        "navigation navigation"
-        "about contact"
-        "footer footer";
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4px;
-      background-color: dodgerblue;
-    }
-
-    .container > * {
-      min-width: 0;
-      padding: 18px;
-      background-color: white;
-    }
-
-    .header {
-      position: relative;
-      display: flex;
-      grid-area: header;
-      min-height: 110px;
-      align-items: center;
-      justify-content: center;
-      padding-left: 100px;
-      color: #222;
-      background-color: white;
-      text-align: center;
-    }
-
-    .header img {
-      position: absolute;
-      left: 14px;
-      width: 76px;
-      height: 76px;
-      object-fit: contain;
-    }
-
-    .header h1 {
-      margin: 0;
-      color: #222;
-    }
-
-    .header p {
-      margin: 6px 0 0;
-    }
-
-    .navigation {
-      grid-area: navigation;
-      text-align: center;
-    }
-
-    .navigation a {
-      margin: 0 10px;
-      color: #222;
-      font-weight: bold;
-    }
-
-    .about {
-      grid-area: about;
-    }
-
-    .contact {
-      grid-area: contact;
-    }
-
-    .contact input[type="text"],
-    .contact textarea {
-      width: 100%;
-      padding: 9px;
-      font: inherit;
-    }
-
-    .contact input[type="submit"] {
-      padding: 10px 16px;
-      border: 1px solid #999;
-      color: #222;
-      background-color: white;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .footer {
-      grid-area: footer;
-      text-align: center;
-    }
-
-    @media (max-width: 650px) {
-      body {
-        padding: 10px;
-      }
-
-      .container {
-        grid-template-areas:
-          "header"
-          "navigation"
-          "about"
-          "contact"
-          "footer";
-        grid-template-columns: 1fr;
-      }
-
-      .header {
-        justify-content: flex-start;
-        padding-left: 100px;
-        text-align: left;
-      }
-
-      .navigation a {
-        display: inline-block;
-        margin: 5px 8px;
-      }
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Campus announcements, academic deadlines, and important university notices.">
+    <title>Campus Notices</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="container">
-    <header class="header" id="home">
-      <img src="../Week4/pcnl_logo.png" alt="PCNL logo">
-      <div>
-        <h1>PCNL</h1>
-        <p>Philippine College of Northeastern Luzon</p>
-      </div>
+
+    <header>
+        <h1>Campus Notices</h1>
+        <p>Stay updated with the latest campus announcements.</p>
     </header>
 
-    <nav class="navigation" aria-label="Page sections">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
+    <nav aria-label="Main Navigation">
+        <ul>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#deadlines">Deadlines</a></li>
+            <li><a href="#submit">Post a Notice</a></li>
+        </ul>
     </nav>
 
-    <section class="about" id="about">
-      <h2>About PCNL</h2>
-      <p>The Philippine College of Northeastern Luzon provides quality, accessible, and relevant higher education to the people of La Union and surrounding communities.</p>
-      <p>For over four decades, PCNL has helped prepare graduates for service in healthcare, engineering, education, business, and other fields.</p>
-      <p><strong>Location:</strong> Verceles Street, Brgy. San Antonio, Agoo, La Union</p>
-    </section>
+    <main>
 
-    <section class="contact" id="contact">
-      <h2>Send a Message</h2>
-      <form action="#contact">
-        <label for="title">Title:</label><br>
-        <input type="text" id="title" name="title"><br><br>
+        <section id="notices">
+            <h2>Latest Notices</h2>
 
-        <label for="message">Message:</label><br>
-        <textarea id="message" name="message" rows="4"></textarea><br><br>
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
 
-        <input type="submit" value="Post Notice">
-      </form>
-    </section>
+                <p class="meta">
+                    <time datetime="2026-10-12">12 October 2026</time>
+                    ·
+                    <span class="tag">Academic</span>
+                </p>
 
-    <footer class="footer">
-      <p>Philippine College of Northeastern Luzon (PCNL)</p>
+                <p>
+                    The library stays open until 9 PM during midterm week.
+                </p>
+            </article>
+
+        </section>
+
+        <section id="deadlines">
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+                <caption>Important Academic Deadlines</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrolment ends</td>
+                        <td>20 January</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming contest registration</td>
+                        <td>25 January</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="submit">
+            <h2>Post a Notice</h2>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="title">Title</label><br>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                        maxlength="100"
+                    >
+                </p>
+
+                <p>
+                    <label for="category">Category</label><br>
+                    <select id="category" name="category" required>
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="date">Date</label><br>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                    >
+                </p>
+
+                <p>
+                    <label for="message">Message</label><br>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        required
+                    ></textarea>
+                </p>
+
+                <p>
+                    <label for="email">Your Email</label><br>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </p>
+
+                <button type="submit">Post Notice</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>College of Computer Science, DMMMSU-SLUC</p>
     </footer>
-  </div>
+
 </body>
 </html>

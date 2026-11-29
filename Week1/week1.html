@@ -1,57 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About PCNL</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Campus announcements, academic deadlines, and important university notices.">
+    <title>Campus Notices</title>
 </head>
+
 <body>
-  <header>
-    <h1>Philippine College of Northeastern Luzon</h1>
-    <p>PCNL</p>
-    <p>Verceles Street, Brgy. San Antonio, Agoo, La Union</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>About the College</h2>
-      <p>The Philippine College of Northeastern Luzon (PCNL) was founded with the dream of providing quality, accessible, and relevant higher education to the people of La Union and the surrounding communities in the Cordillera Administrative Region.</p>
-      <p>For over four decades, PCNL has been a beacon of learning, producing graduates who serve in various industries locally and internationally, from healthcare and engineering to education and business leadership.</p>
-    </section>
+    <header>
+        <h1>Campus Notices</h1>
+        <p>Stay updated with the latest campus announcements.</p>
+    </header>
 
-    <section>
-      <h2>Mission</h2>
-      <p>To provide transformative, inclusive, and culturally responsive education that empowers learners to become responsible citizens, competent professionals, and compassionate leaders.</p>
-    </section>
+    <nav aria-label="Main Navigation">
+        <ul>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#deadlines">Deadlines</a></li>
+            <li><a href="#submit">Post a Notice</a></li>
+        </ul>
+    </nav>
 
-    <section>
-      <h2>Vision</h2>
-      <p>A premier state university committed to academic excellence, innovative research, and sustainable community development in Northern Luzon and beyond.</p>
-    </section>
+    <main>
 
-    <section>
-      <h2>Core Values</h2>
-      <ul>
-        <li><strong>Excellence:</strong> Striving for the highest standards in teaching, learning, and service.</li>
-        <li><strong>Integrity:</strong> Upholding honesty, accountability, and ethical conduct.</li>
-        <li><strong>Respect:</strong> Valuing diversity, dignity, and the rights of every individual.</li>
-        <li><strong>Nationalism:</strong> Fostering love of country and commitment to nation-building.</li>
-        <li><strong>Community:</strong> Building partnerships and contributing to societal progress.</li>
-      </ul>
-    </section>
+        <section id="notices">
+            <h2>Latest Notices</h2>
 
-    <section>
-      <h2>Send a Message</h2>
-      <form action="#">
-        <label for="title">Title:</label><br>
-        <input type="text" id="title" name="title" required><br><br>
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
 
-        <label for="message">Message:</label><br>
-        <textarea id="message" name="message" rows="4" required></textarea><br><br>
+                <p class="meta">
+                    <time datetime="2026-10-12">12 October 2026</time>
+                    ·
+                    <span class="tag">Academic</span>
+                </p>
 
-        <button type="submit">Post Notice</button>
-      </form>
-    </section>
-  </main>
+                <p>
+                    The library stays open until 9 PM during midterm week.
+                </p>
+            </article>
+
+        </section>
+
+        <section id="deadlines">
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+                <caption>Important Academic Deadlines</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrolment ends</td>
+                        <td>20 January</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming contest registration</td>
+                        <td>25 January</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="submit">
+            <h2>Post a Notice</h2>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="title">Title</label><br>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                        maxlength="100"
+                    >
+                </p>
+
+                <p>
+                    <label for="category">Category</label><br>
+                    <select id="category" name="category" required>
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="date">Date</label><br>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                    >
+                </p>
+
+                <p>
+                    <label for="message">Message</label><br>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        required
+                    ></textarea>
+                </p>
+
+                <p>
+                    <label for="email">Your Email</label><br>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </p>
+
+                <button type="submit">Post Notice</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>College of Computer Science, DMMMSU-SLUC</p>
+    </footer>
+
 </body>
 </html>
