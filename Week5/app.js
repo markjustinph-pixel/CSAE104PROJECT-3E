@@ -271,7 +271,7 @@ $('#hamburger').addEventListener('click', () => document.body.classList.toggle('
 let cat = 'all';
 function applyFilter() {
   const q = $('#notice-search').value.trim().toLowerCase();
-  const cards = $$('#notices-grid .notice-card');
+  const cards = $$('#page-notices .notice-card');
   let n = 0;
   cards.forEach(c => {
     const ok = (cat === 'all' || (cat === 'saved' ? saved.has($('h3', c).textContent) : c.dataset.cat === cat)) && (!q || c.textContent.toLowerCase().includes(q));
@@ -289,6 +289,91 @@ $('#filter-bar').addEventListener('click', e => {
   if (b) { cat = b.dataset.cat; applyFilter(); }
 });
 $('#notice-search').addEventListener('input', applyFilter);
+
+const communityPostsGrid = $('#community-posts-grid');
+const communityPostsLoading = $('#community-posts-loading');
+const communityPostsError = $('#community-posts-error');
+const communityPostsRetry = $('#community-posts-retry');
+
+function createCommunityPostCard(post) {
+  if (
+    !post
+    || !Number.isInteger(post.id)
+    || typeof post.title !== 'string'
+    || typeof post.body !== 'string'
+  ) {
+    throw new TypeError('The community feed returned a post with an unexpected format.');
+  }
+
+  const card = document.createElement('article');
+  card.className = 'notice-card community';
+  card.dataset.cat = 'community';
+  const badge = document.createElement('div');
+  badge.className = 'notice-badge academic';
+  badge.textContent = 'COMMUNITY';
+
+  const date = document.createElement('div');
+  date.className = 'notice-date';
+  date.textContent = `Community post #${post.id}`;
+
+  const title = document.createElement('h3');
+  title.textContent = post.title;
+
+  const body = document.createElement('div');
+  body.className = 'notice-body';
+  const message = document.createElement('p');
+  message.textContent = post.body;
+  body.appendChild(message);
+
+  const meta = document.createElement('div');
+  meta.className = 'notice-meta';
+  const source = document.createElement('span');
+  source.className = 'notice-source';
+  source.textContent = 'JSONPlaceholder sample feed';
+  const readMore = document.createElement('button');
+  readMore.type = 'button';
+  readMore.className = 'notice-read-more';
+  readMore.textContent = 'Read more';
+  meta.append(source, readMore);
+
+  card.append(badge, date, title, body, meta);
+  return card;
+}
+
+async function loadCommunityPosts() {
+  communityPostsLoading.hidden = false;
+  communityPostsLoading.textContent = 'Loading community posts...';
+  communityPostsError.hidden = true;
+  communityPostsRetry.hidden = true;
+  communityPostsRetry.disabled = true;
+  communityPostsGrid.replaceChildren();
+
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+    if (!response.ok) {
+      throw new Error(`The community feed request failed with status ${response.status}.`);
+    }
+
+    const posts = await response.json();
+    if (!Array.isArray(posts)) {
+      throw new TypeError('The community feed response was not a list of posts.');
+    }
+
+    communityPostsGrid.replaceChildren(...posts.map(createCommunityPostCard));
+    communityPostsLoading.textContent = `Loaded ${posts.length} community posts.`;
+    applyFilter();
+  } catch (error) {
+    const details = error instanceof Error ? error.message : 'An unexpected error occurred.';
+    communityPostsError.textContent = `Could not load community posts. ${details} Check your connection and try again.`;
+    communityPostsError.hidden = false;
+    communityPostsRetry.hidden = false;
+  } finally {
+    communityPostsRetry.disabled = false;
+  }
+}
+
+communityPostsRetry.addEventListener('click', loadCommunityPosts);
+loadCommunityPosts();
 
 const searchFocusLayer = $('#search-focus-layer');
 const searchFocusField = $('#search-focus-field');
