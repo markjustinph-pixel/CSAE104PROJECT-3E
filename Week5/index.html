@@ -274,7 +274,7 @@
         <div class="notices-hero">
           <div class="notices-hero-inner">
             <h1>Campus Notices &amp; Announcements</h1>
-            <p>Official campus notices and community posts are available in one place.</p>
+            <p>All official updates, memos, and important information in one place.</p>
           </div>
         </div>
 
@@ -284,7 +284,6 @@
           <button type="button" class="filter-btn" data-cat="administrative">Administrative</button>
           <button type="button" class="filter-btn" data-cat="events">Events</button>
           <button type="button" class="filter-btn" data-cat="urgent">Urgent</button>
-          <button type="button" class="filter-btn" data-cat="community">Community</button>
           <button type="button" class="filter-btn" data-cat="saved">Saved</button>
           <input type="search" class="filter-search" id="notice-search" placeholder="Search notices..." aria-label="Search notices">
         </div>
@@ -393,16 +392,6 @@
             </article>
 
           </div>
-          <section class="community-feed" aria-labelledby="community-feed-title">
-            <div class="section-head">
-              <h2 id="community-feed-title">Community posts</h2>
-            </div>
-            <p class="filter-count">These sample posts come from JSONPlaceholder and are not official PCNL announcements.</p>
-            <p class="filter-count" id="community-posts-loading" role="status" aria-live="polite">Loading community posts...</p>
-            <p class="form-msg error" id="community-posts-error" role="alert" hidden></p>
-            <button type="button" class="filter-btn" id="community-posts-retry" hidden>Retry loading posts</button>
-            <div class="notices-grid" id="community-posts-grid"></div>
-          </section>
           <p class="notices-empty" id="notices-empty" hidden>No notices match. Clear the search or pick another category.</p>
         </div>
       </section>
