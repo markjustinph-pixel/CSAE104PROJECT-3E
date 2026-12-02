@@ -1,0 +1,13 @@
+{
+  "name": "notices-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small command-line program to add and list campus notices.",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

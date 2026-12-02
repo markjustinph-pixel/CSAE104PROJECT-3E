@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 5: API Posts</title>
+    <link rel="stylesheet" href="api-posts.css" />
+    <script type="module" src="api-posts.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <a class="back-link" href="index.html">Back to the Week 5 notice board</a>
+      <header>
+        <p class="eyebrow">CSAE 104 · Week 5</p>
+        <h1>Posts from a public API</h1>
+        <p>Posts below are loaded from JSONPlaceholder when this page opens.</p>
+      </header>
+
+      <section aria-labelledby="posts-heading">
+        <div class="section-heading">
+          <h2 id="posts-heading">Posts</h2>
+          <button id="retry" type="button" hidden>Try again</button>
+        </div>
+        <p id="loading" role="status" aria-live="polite">Loading posts...</p>
+        <p id="error" role="alert" hidden></p>
+        <p id="result-status" role="status" aria-live="polite" hidden></p>
+        <div id="posts" class="posts-grid" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
