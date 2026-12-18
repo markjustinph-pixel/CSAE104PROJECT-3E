@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "category": "urgent",
+    "title": "Strictly Prohibited: Unauthorized Activation of Fire Alarm",
+    "paragraphs": [
+      "All students, faculty, staff, and other persons within the premises are strictly prohibited from intentionally pulling, activating, tampering with, or misusing the fire alarm as a joke, prank, or for any unauthorized reason.",
+      "The fire alarm is a life-saving device for genuine emergencies only. Anyone found misusing it may face disciplinary action under PCNL policies and regulations."
+    ],
+    "author": "Student Affairs Office",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "category": "administrative",
+    "date": "Schedule: September 1–4, 2026",
+    "title": "All Students Must Fill Out the Insurance Form",
+    "paragraphs": [
+      "All PCNL students are required to fill out the insurance form. Look for Ms. Cristabelle Ardenio at the Office of the Vice President. Please take note of your scheduled day:"
+    ],
+    "list": [
+      { "label": "Sept. 1 (Tue):", "text": "BSCE, EDUC" },
+      { "label": "Sept. 2 (Wed):", "text": "BSA, BSBA" },
+      { "label": "Sept. 3 (Thu):", "text": "IT" },
+      { "label": "Sept. 4 (Fri):", "text": "CRIM" }
+    ],
+    "author": "Supreme Student Council",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "category": "events",
+    "title": "Calling All PCNL Cue Masters!",
+    "paragraphs": [
+      "PCNL is searching for talented student-athletes ready to represent the school in the upcoming PRISAA Meet.",
+      "Who can join? Officially enrolled PCNL students who are skilled in billiards, dedicated, disciplined, and ready to train."
+    ],
+    "author": "Student Affairs Office"
+  },
+  {
+    "id": 4,
+    "category": "academic",
+    "title": "Academic Calendar: Second Semester A.Y. 2026–2027",
+    "paragraphs": [
+      "Enrollment is on November 3–7, 2026, and classes begin on November 9, 2026. Preliminary exams run December 15–19, with the Christmas break from December 20 to January 3, 2027.",
+      "The Summer 2027 calendar is also out: enrollment April 5–10 and classes begin April 12, 2027. See the Academics page for all dates."
+    ],
+    "author": "Student Affairs Office"
+  },
+  {
+    "id": 5,
+    "category": "administrative",
+    "title": "We Are Hiring: CPA Teacher / Accountancy Faculty",
+    "paragraphs": [
+      "Full-time or part-time (available to teach on weekdays). Applicants must be a Certified Public Accountant with a valid PRC license. Recently passed CPALE takers and retired CPAs are accepted. Teaching experience and a post-graduate degree are preferred.",
+      "Requirements: cover letter addressed to the HR Department / Dean, updated CV with passport-sized photo, copy of PRC ID and Certificate of Registration, and official Transcript of Records and diplomas.",
+      "How to apply: submit personally at the PCNL Human Resources Office, 2nd Floor EVG Building, San Antonio, Agoo, La Union, or email pcnlhrmo@gmail.com / pcnl0406@gmail.com with the subject \"Application: CPA Teacher – [Your Last Name]\"."
+    ],
+    "author": "Human Resources Office"
+  },
+  {
+    "id": 6,
+    "category": "administrative",
+    "title": "Declaration of a Safe and Secured Campus",
+    "paragraphs": [
+      "PCNL is committed to a safe, secure, inclusive, and nurturing learning environment for all students, faculty, staff, parents, and stakeholders.",
+      "Following CHED policies, the college implements the No ID, No Entry Policy, bag inspection, a vehicle pass system, and a gate pass for students leaving during class hours. The Guidance and Counseling Office is available to support students with personal, academic, emotional, or social concerns."
+    ],
+    "author": "PCNL"
+  },
+  {
+    "id": 7,
+    "category": "events",
+    "date": "September",
+    "title": "Your Life Matters: Suicide Prevention Month",
+    "paragraphs": [
+      "September is Suicide Prevention Month. Keep going, stay strong — no story should end too soon.",
+      "If you or someone you know needs someone to talk to, the Guidance and Counseling Office is available to support students."
+    ],
+    "author": "PCNL"
+  }
+]

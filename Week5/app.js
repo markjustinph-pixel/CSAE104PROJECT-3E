@@ -2,9 +2,10 @@
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const KEY = { users: 'pcnl_users', session: 'pcnl_session', msgs: 'pcnl_messages' };
+const KEY = { users: 'pcnl_users', session: 'pcnl_session', msgs: 'pcnl_messages', notices: 'pcnl_notices' };
+const NOTICE_CATEGORIES = ['academic', 'administrative', 'events', 'urgent'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PAGES = ['home', 'notices', 'academics', 'events', 'about', 'contact'];
+const PAGES = ['home', 'notices', 'posts', 'academics', 'events', 'about', 'contact'];
 const load = (k, d, area = localStorage) => { try { return JSON.parse(area.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v, area = localStorage) => { try { area.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const getSession = () => load(KEY.session, null, sessionStorage) || load(KEY.session, null);
@@ -71,18 +72,33 @@ let authCloseTimer;
 let authSwitchTimer;
 function openAuth(mode = 'login') {
   clearTimeout(authCloseTimer);
-  gate.classList.add('auth-open');
-  setAuthMode(mode === 'signup');
-  if (mode === 'signup') {
-    focusTimer = setTimeout(() => $('#reg-name').focus({ preventScroll: true }), 350);
-  } else {
-    focusTimer = setTimeout(() => $('#login-email').focus({ preventScroll: true }), 100);
+  const signup = mode === 'signup';
+  const wasOpen = gate.classList.contains('auth-open');
+  if (wasOpen) {
+    setAuthMode(signup, true);
+    return;
   }
+  gate.classList.remove('auth-mode-switching');
+  openSignup(signup, false);
+  void gate.offsetWidth;
+  gate.classList.add('auth-open');
+  focusTimer = setTimeout(() => {
+    (signup ? $('#reg-name') : $('#login-email')).focus({ preventScroll: true });
+  }, reduced ? 0 : 250);
+}
+function resetPasswordVisibility(scope = gate) {
+  $$('.password-toggle', scope).forEach(btn => {
+    const input = document.getElementById(btn.dataset.passwordToggle);
+    if (input) input.type = 'password';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Show password');
+  });
 }
 function closeAuth() {
   clearTimeout(focusTimer);
   clearTimeout(authCloseTimer);
   clearTimeout(authSwitchTimer);
+  resetPasswordVisibility();
   gate.classList.remove('auth-open', 'auth-mode-switching', 'leaving');
   authCloseTimer = setTimeout(() => {
     if (!gate.classList.contains('auth-open')) gate.classList.remove('signup-open');
@@ -91,6 +107,8 @@ function closeAuth() {
 const isMember = () => document.body.classList.contains('is-member');
 function updateAccessControls() {
   const canWrite = isMember();
+  $('#notice-composer').hidden = !canWrite;
+  $('#notice-post-prompt').hidden = canWrite;
   $('#contact-form').querySelectorAll('input, textarea, button').forEach(control => {
     control.disabled = !canWrite;
   });
@@ -101,32 +119,48 @@ function updateAccessControls() {
     button.disabled = !canWrite;
     button.title = canWrite ? 'Save notice' : 'Sign in to save notices';
   });
+  $$('.post-delete-btn').forEach(button => {
+    button.hidden = !canWrite;
+    button.disabled = !canWrite;
+  });
 }
 const openSignup = (open, focus = true) => {
+  resetPasswordVisibility();
   gate.classList.toggle('signup-open', open);
   $('#signup-error').textContent = '';
   $('#signup-ok').textContent = '';
   clearTimeout(focusTimer);
-  if (focus) focusTimer = setTimeout(() => {     
-    (open ? $('#reg-name') : $('#open-signup')).focus({ preventScroll: true });
-  }, 350);
+  if (focus) focusTimer = setTimeout(() => {
+    (open ? $('#reg-name') : $('#login-email')).focus({ preventScroll: true });
+  }, reduced ? 0 : 250);
 };
 function setAuthMode(signup, focus = false) {
   const isSwitching = gate.classList.contains('auth-open')
     && gate.classList.contains('signup-open') !== signup;
-  if (isSwitching) {
+  if (isSwitching && !reduced) {
     clearTimeout(authSwitchTimer);
     gate.classList.remove('auth-mode-switching');
     void $('.auth-stage').offsetWidth;
     gate.classList.add('auth-mode-switching');
-    authSwitchTimer = setTimeout(() => gate.classList.remove('auth-mode-switching'), 400);
+    authSwitchTimer = setTimeout(() => gate.classList.remove('auth-mode-switching'), 360);
   }
   openSignup(signup, focus);
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && gate.classList.contains('auth-open')) closeAuth();
 });
+$$('.password-toggle', gate).forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.passwordToggle);
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(show));
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+});
 $('#open-signup').addEventListener('click', () => setAuthMode(true, true));
+$('#open-login').addEventListener('click', () => setAuthMode(false, true));
 $('#top-signup').addEventListener('click', () => openAuth('signup'));
 $('#top-signin').addEventListener('click', () => openAuth('login'));
 $('#continue-guest').addEventListener('click', () => {
@@ -138,6 +172,7 @@ $('#continue-guest').addEventListener('click', () => {
   }, reduced ? 0 : 300);
 });
 $('#close-auth').addEventListener('click', closeAuth);
+$('#notice-post-login').addEventListener('click', () => openAuth('login'));
 document.addEventListener('pointerdown', e => {
   if (!gate.classList.contains('auth-open') || gate.contains(e.target) || e.target.closest('#top-signup, #top-signin')) return;
   closeAuth();
@@ -156,13 +191,22 @@ $('#signup_form').addEventListener('submit', async e => {
   if (pass.length < 6) return err.textContent = 'Password needs at least 6 characters.';
   const users = load(KEY.users, []);
   if (users.some(u => u.email === email)) return err.textContent = 'That email is already registered.';
-  await withLoading($('.btn-submit', e.target), async () => {
+  const saved = await withLoading($('.btn-submit', e.target), async () => {
     users.push({ name, email, pass: await hash(pass) });
-    save(KEY.users, users);
+    return save(KEY.users, users);
   }, 700, 'Creating account...');
+  if (!saved) {
+    err.textContent = 'Could not save your account. Check your browser storage and try again.';
+    return;
+  }
   e.target.reset();
-  $('#signup-ok').textContent = 'Account created. You can sign in whenever you’re ready.';
-  $('#reg-name').focus();
+  resetPasswordVisibility(e.target);
+  $('#login-email').value = email;
+  $('#login-pass').value = '';
+  $('#login-error').textContent = '';
+  $('#login-ok').textContent = 'Account created. Sign in to continue.';
+  setAuthMode(false);
+  focusTimer = setTimeout(() => $('#login-email').focus({ preventScroll: true }), reduced ? 0 : 350);
 });
 
 $('#login_form').addEventListener('submit', async e => {
@@ -178,8 +222,12 @@ $('#login_form').addEventListener('submit', async e => {
   }, 900, 'Logging in...');
   if (!user) return err.textContent = 'Email or password is incorrect.';
   const s = { name: user.name, email };
-  save(KEY.session, s, $('#remember-me').checked ? localStorage : sessionStorage);
+  if (!save(KEY.session, s, $('#remember-me').checked ? localStorage : sessionStorage)) {
+    err.textContent = 'Could not start your session. Check your browser storage and try again.';
+    return;
+  }
   e.target.reset();
+  resetPasswordVisibility(e.target);
   enter(true);
 });
 
@@ -269,6 +317,7 @@ document.addEventListener('click', e => {
 $('#hamburger').addEventListener('click', () => document.body.classList.toggle('menu-toggled'));
 
 let cat = 'all';
+let noticesFetchState = 'idle';
 function applyFilter() {
   const q = $('#notice-search').value.trim().toLowerCase();
   const cards = $$('#notices-grid .notice-card');
@@ -280,6 +329,16 @@ function applyFilter() {
   });
   cards.filter(c => !c.hidden).forEach((c, i) => replay(c, i));
   $$('#filter-bar .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  if (noticesFetchState === 'loading') {
+    $('#notice-count').textContent = 'Loading notices...';
+    $('#notices-empty').hidden = true;
+    return;
+  }
+  if (noticesFetchState === 'error' && cards.length === 0) {
+    $('#notice-count').textContent = '';
+    $('#notices-empty').hidden = true;
+    return;
+  }
   $('#notice-count').textContent = `Showing ${n} of ${cards.length} notices`;
   $('#notices-empty').hidden = n > 0;
   fitReadMore();
@@ -544,15 +603,277 @@ function paintBookmarks() {
     b.title = isMember() ? 'Save notice' : 'Sign in to save notices';
   });
 }
-$$('.notice-card').forEach(card => {
+function addBookmark(card) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'bookmark';
   b.dataset.key = $('h3', card).textContent;
   b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>';
   card.append(b);
+}
+function createNoticeCard(notice, options = {}) {
+  if (!notice || typeof notice.title !== 'string' || !notice.title.trim()) return null;
+  const rawCategory = typeof notice.category === 'string' ? notice.category.toLowerCase() : 'academic';
+  if (!NOTICE_CATEGORIES.includes(rawCategory)) return null;
+  const authorName = typeof notice.author === 'string' && notice.author.trim() ? notice.author.trim() : 'Campus Notice';
+
+  const paragraphs = Array.isArray(notice.paragraphs)
+    ? notice.paragraphs.filter(p => typeof p === 'string' && p.trim())
+    : (typeof notice.message === 'string' && notice.message.trim() ? [notice.message] : []);
+  if (paragraphs.length === 0) return null;
+
+  const card = document.createElement('article');
+  card.className = `notice-card ${rawCategory}`;
+  card.dataset.cat = rawCategory;
+
+  const badge = document.createElement('div');
+  badge.className = `notice-badge ${rawCategory}`;
+  badge.textContent = rawCategory.toUpperCase();
+  card.append(badge);
+
+  if (typeof notice.date === 'string' && notice.date.trim()) {
+    const date = document.createElement('div');
+    date.className = 'notice-date';
+    date.textContent = notice.date;
+    card.append(date);
+  } else if (notice.createdAt) {
+    const createdAt = new Date(notice.createdAt);
+    if (!Number.isNaN(createdAt.getTime())) {
+      const date = document.createElement('div');
+      date.className = 'notice-date';
+      date.textContent = createdAt.toLocaleString();
+      card.append(date);
+    }
+  }
+
+  const title = document.createElement('h3');
+  title.textContent = notice.title;
+
+  const body = document.createElement('div');
+  body.className = 'notice-body';
+  paragraphs.forEach(text => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    body.append(p);
+  });
+
+  if (Array.isArray(notice.list) && notice.list.length > 0) {
+    const ul = document.createElement('ul');
+    ul.className = 'notice-list';
+    notice.list.forEach(item => {
+      const li = document.createElement('li');
+      if (item && typeof item === 'object' && typeof item.label === 'string') {
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.label} `;
+        li.append(strong, document.createTextNode(typeof item.text === 'string' ? item.text : ''));
+      } else if (typeof item === 'string') {
+        li.textContent = item;
+      }
+      ul.append(li);
+    });
+    body.append(ul);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'notice-meta';
+  const author = document.createElement('span');
+  author.className = 'notice-source';
+  author.textContent = authorName;
+  const actions = document.createElement('div');
+  actions.className = 'notice-meta-actions';
+  const readMore = document.createElement('button');
+  readMore.type = 'button';
+  readMore.className = 'notice-read-more';
+  readMore.innerHTML = 'Read more &rarr;';
+  actions.append(readMore);
+
+  if (options.allowDelete && notice.id !== undefined) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'post-delete-btn';
+    delBtn.dataset.deleteId = String(notice.id);
+    delBtn.textContent = 'Delete';
+    delBtn.hidden = !isMember();
+    delBtn.disabled = !isMember();
+    actions.append(delBtn);
+  }
+
+  meta.append(author, actions);
+  card.append(title, body, meta);
+  return card;
+}
+
+let fetchedNotices = [];
+let activeNoticeAbort = null;
+
+function setNoticesUi(state, errorMessage = '') {
+  const panels = [
+    {
+      wrap: $('#home-notices-status'),
+      loading: $('#home-notices-loading'),
+      error: $('#home-notices-error'),
+      errorText: $('#home-notices-error-text')
+    },
+    {
+      wrap: $('#notices-status'),
+      loading: $('#notices-loading'),
+      error: $('#notices-error'),
+      errorText: $('#notices-error-text')
+    }
+  ];
+  panels.forEach(p => {
+    if (!p.wrap) return;
+    p.wrap.hidden = state === 'ready';
+    p.loading.hidden = state !== 'loading';
+    p.error.hidden = state !== 'error';
+    if (state === 'error') p.errorText.textContent = errorMessage;
+  });
+}
+
+function attachCardBehaviors(card, withBookmark = true) {
+  card.classList.add('reveal');
+  io ? io.observe(card) : card.classList.add('in');
+  if (withBookmark) addBookmark(card);
+}
+
+function renderAllNotices() {
+  const noticesGrid = $('#notices-grid');
+  const homeGrid = $('#home-notices-grid');
+  const postsGrid = $('#posts-grid');
+  noticesGrid.replaceChildren();
+  homeGrid.replaceChildren();
+  postsGrid.replaceChildren();
+
+  const storedNotices = load(KEY.notices, []);
+  let validPostsCount = 0;
+  if (Array.isArray(storedNotices)) {
+    storedNotices.forEach(notice => {
+      const boardCard = createNoticeCard(notice);
+      if (boardCard) {
+        attachCardBehaviors(boardCard, true);
+        noticesGrid.append(boardCard);
+      }
+      const postCard = createNoticeCard(notice, { allowDelete: true });
+      if (postCard) {
+        attachCardBehaviors(postCard, false);
+        postsGrid.append(postCard);
+        validPostsCount++;
+      }
+    });
+  }
+  $('#posts-empty').hidden = validPostsCount > 0;
+
+  if (Array.isArray(fetchedNotices)) {
+    fetchedNotices.forEach(notice => {
+      const card = createNoticeCard(notice);
+      if (!card) return;
+      attachCardBehaviors(card, true);
+      noticesGrid.append(card);
+    });
+
+    const featured = fetchedNotices.filter(n => n.featured);
+    const homeItems = (featured.length > 0 ? featured : fetchedNotices).slice(0, 2);
+    homeItems.forEach(notice => {
+      const card = createNoticeCard(notice);
+      if (!card) return;
+      attachCardBehaviors(card, true);
+      homeGrid.append(card);
+    });
+  }
+
+  paintBookmarks();
+  applyFilter();
+  fitReadMore();
+}
+
+async function loadNotices() {
+  if (activeNoticeAbort) activeNoticeAbort.abort();
+  const controller = new AbortController();
+  activeNoticeAbort = controller;
+
+  noticesFetchState = 'loading';
+  setNoticesUi('loading');
+  renderAllNotices();
+
+  try {
+    const response = await fetch('notices.json', { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new TypeError('The notices data file must contain a JSON array.');
+    if (activeNoticeAbort !== controller) return;
+    fetchedNotices = data;
+    noticesFetchState = 'ready';
+    setNoticesUi('ready');
+    renderAllNotices();
+  } catch (error) {
+    if (error && error.name === 'AbortError') return;
+    if (activeNoticeAbort !== controller) return;
+    fetchedNotices = [];
+    noticesFetchState = 'error';
+    setNoticesUi('error', 'Could not load notices. Check your connection or local server and try again.');
+    renderAllNotices();
+  }
+}
+
+$$('[data-retry-notices]').forEach(btn => {
+  btn.addEventListener('click', () => loadNotices());
 });
-paintBookmarks();
+
+$('#posts-grid').addEventListener('click', e => {
+  const delBtn = e.target.closest('.post-delete-btn');
+  if (!delBtn) return;
+  if (!isMember()) return toast('Sign in to manage posts.', 'error');
+  const id = delBtn.dataset.deleteId;
+  const current = load(KEY.notices, []);
+  const next = Array.isArray(current) ? current.filter(item => String(item.id) !== id) : [];
+  if (!save(KEY.notices, next)) {
+    toast('Could not delete post. Try again.', 'error');
+    return;
+  }
+  renderAllNotices();
+  toast('Post deleted.');
+});
+
+$('#notice-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const status = $('#notice-form-msg');
+  status.className = 'form-msg';
+  status.textContent = '';
+  if (!isMember()) {
+    status.classList.add('error');
+    status.textContent = 'Sign in to publish a post.';
+    openAuth('login');
+    return;
+  }
+
+  const session = getSession();
+  const title = $('#notice-title').value.trim();
+  const message = $('#notice-message').value.trim();
+  const category = $('#notice-category').value;
+  if (!session || !title || !message) {
+    status.classList.add('error');
+    status.textContent = 'Enter a title and message before publishing.';
+    return;
+  }
+
+  const notice = { id: Date.now(), title, message, category, author: session.name, createdAt: new Date().toISOString() };
+  const notices = load(KEY.notices, []);
+  if (!save(KEY.notices, [notice, ...(Array.isArray(notices) ? notices : [])])) {
+    status.classList.add('error');
+    status.textContent = 'Could not save your post. Check your browser storage and try again.';
+    return;
+  }
+
+  renderAllNotices();
+  e.target.reset();
+  resetPasswordVisibility(e.target);
+  cat = 'all';
+  $('#notice-search').value = '';
+  applyFilter();
+  status.classList.add('ok');
+  status.textContent = 'Your post was published and added to the Notices board.';
+  toast('Post published');
+});
 
 document.addEventListener('click', e => {
   const b = e.target.closest('.bookmark');
@@ -579,7 +900,7 @@ document.addEventListener('click', e => {
   }, reduced ? 0 : 700);
 });
 
-applyFilter();
+loadNotices();
 const splash = $('#splash');
 setTimeout(() => {
   document.body.classList.add('splash-done');   
